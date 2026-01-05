@@ -1,181 +1,166 @@
-/* Navbar styling */
+/* Navbar styling with Glassmorphism */
 .nav {
     display: flex;
     align-items: center;
-    background-color: #ffffff;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
     position: sticky;
     top: 0;
     z-index: 1000;
-    box-shadow: var(--shadow-md);
-    min-height: 80px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    min-height: 85px;
     padding: 0.5rem 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .logo-img {
-    height: 50px;
+    height: 55px;
+    transition: transform 0.3s ease;
 }
 
-/* Main Horizontal Menu (Home, About, Contact) */
+.logo:hover .logo-img {
+    transform: scale(1.05);
+}
+
+/* Main Horizontal Menu */
 .nav-menu {
     display: flex;
     list-style: none;
-    gap: 1.5rem;
-    margin: 0 auto;
-    /* Center the menu */
+    gap: 0.75rem;
+    margin-left: auto;
     padding: 0;
+    align-items: center;
 }
 
 .nav-link {
+    position: relative;
     color: var(--primary-color);
     text-decoration: none;
     font-weight: 700;
-    font-size: 1rem;
-    padding: 0.5rem 0.75rem;
+    /* Bold as requested */
+    font-size: 0.85rem;
+    padding: 0.5rem 0.8rem;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Modern Underline Animation */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    background: var(--secondary-color);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateX(-50%);
 }
 
 .nav-link:hover {
-    opacity: 0.8;
-}
-
-/* Toggle gets own space */
-.nav-toggle {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    z-index: 1100;
-    /* Above sidebar */
-}
-
-.nav-toggle span {
-    width: 25px;
-    height: 3px;
-    background: var(--primary-color);
-    border-radius: 2px;
-}
-
-/* Sidebar Menu (Drawer) */
-.sidebar-menu {
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: 280px;
-    height: 100vh;
-    background: #ffffff;
-    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
-    transform: translateX(100%);
-    transition: transform 0.3s cubic-bezier(0.77, 0.2, 0.05, 1.0);
-    z-index: 1050;
-    display: flex;
-    flex-direction: column;
-    padding: 2rem;
-}
-
-.sidebar-menu.open {
-    transform: translateX(0);
-}
-
-.sidebar-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 2rem;
-}
-
-.sidebar-brand {
-    font-size: 1.5rem;
-    font-weight: 800;
-    margin: 0;
-    letter-spacing: -0.5px;
-}
-
-.close-btn {
-    background: none;
-    border: none;
-    font-size: 2rem;
-    color: var(--primary-color);
-    cursor: pointer;
-}
-
-.sidebar-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.sidebar-list li {
-    margin-bottom: 1rem;
-}
-
-.sidebar-link {
-    display: block;
-    color: var(--primary-color);
-    text-decoration: none;
-    font-size: 1.1rem;
-    font-weight: 600;
-    padding: 0.5rem 0;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-    transition: all 0.3s ease;
-}
-
-.sidebar-link:hover {
     color: var(--secondary-color);
-    padding-left: 10px;
 }
 
-/* Overlay */
-.sidebar-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 1040;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s ease;
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 70%;
 }
 
-.sidebar-overlay.active {
-    opacity: 1;
-    visibility: visible;
+.nav-link.active {
+    color: var(--secondary-color);
 }
 
-/* Responsive */
-@media (max-width: 768px) {
+/* CTA Button Style for Contact Us - Themed with Home Page Buttons (Teal) */
+.btn-cta {
+    background: var(--gradient-teal);
+    /* Teal gradient from styles.css */
+    color: #ffffff !important;
+    padding: 0.8rem 1.6rem !important;
+    border-radius: 50px;
+    font-weight: 800 !important;
+    box-shadow: 0 4px 15px rgba(63, 191, 215, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    margin-left: 1rem;
+    border: none;
+    cursor: pointer;
+}
 
-    /* Hide Main Menu on Mobile? OR Keep it if small enough? 
-       User request implies "main pages ... still in navbar". 
-       Let's keep them but maybe adjust size or hide if too crowded.
-       For safety, let's keep them but allow wrapping or hide text labels if needed.
-       Actually, standard is 3 links + logo + burger fits on mobile. 
-    */
+.btn-cta::after {
+    display: none;
+}
+
+.btn-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(63, 191, 215, 0.4);
+    filter: brightness(1.1);
+}
+
+.btn-cta.active {
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Redesign for 10 Links */
+@media (max-width: 1350px) {
     .nav-menu {
-        display: none;
-        /* Often cleaner to hide main nav on very small screens and rely on sidebar, but user asked to KEEP them. */
+        gap: 0.4rem;
     }
 
-    /* If the user INSISTS on keeping them on mobile, we un-hide. 
-       "main pages ... still in navbar". I will interpret this as desktop presence. 
-       On mobile, usually everything goes to hamburger. 
-       Let's leave .nav-menu as flex for now, assuming tablet/desktop focused, 
-       but for true mobile (<768), space is tight.
-       Let's make them smaller on mobile or just show icons? 
-       Safest is to put EVERYTHING in sidebar on mobile, 
-       but user specific request was "click sidebar open... and main pages still in navbar". 
-       I'll hide .nav-menu on mobile 768px to avoid breaking layout, 
-       and add Home/About/Contact to sidebar strictly for mobile if needed, 
-       OR just rely on the user's desktop vision. 
-       
-       Let's update the sidebar list to INCLUDE Home/About/Contact ONLY on mobile view?
-       Or assuming user means "Desktop view has main links + sidebar button". 
-       I will stick to the safer "Desktop" interpretation for now. 
-       On 768px, I will Hide the text links to prevent overlap.
-    */
+    .nav-link {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.6rem;
+    }
+
+    .btn-cta {
+        padding: 0.7rem 1.4rem !important;
+    }
+}
+
+@media (max-width: 1150px) {
+    .nav {
+        min-height: auto;
+        padding: 1rem 0;
+    }
+
+    .container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
     .nav-menu {
-        display: none;
+        margin: 0;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn-cta {
+        margin-left: 0;
+        margin-top: 0.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-link {
+        font-size: 0.75rem;
+        padding: 0.3rem 0.5rem;
+    }
+
+    .logo-img {
+        height: 45px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-menu {
+        gap: 0.2rem;
+    }
+
+    .nav-link {
+        font-size: 0.7rem;
+        padding: 0.2rem 0.4rem;
     }
 }
