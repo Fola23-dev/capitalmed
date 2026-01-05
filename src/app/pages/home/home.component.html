@@ -1,0 +1,160 @@
+<!-- Hero Carousel Section -->
+<div id="heroCarousel" class="carousel slide carousel-fade vh-100" data-bs-ride="carousel">
+    <!-- Indicators -->
+    <div class="carousel-indicators z-1">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+    </div>
+
+    <!-- Slides -->
+    <div class="carousel-inner h-100">
+        <div class="carousel-item active h-100">
+            <div class="position-absolute top-0 start-0 w-100 h-100">
+                <img src="assets/im_capitalMed/hero_section_1.jpg" class="w-100 h-100 object-fit-cover"
+                    alt="Capital Med City">
+                <div class="position-absolute top-0 start-0 w-100 h-100 bg-gradient-dark opacity-50"></div>
+            </div>
+            <div class="carousel-caption d-flex align-items-center justify-content-center h-100 py-0">
+                <div class="animate-fade-in text-center">
+                    <h1 class="display-1 fw-bold mb-4 animate-reveal">The Capital of Healthcare</h1>
+                    <p class="fs-2 fw-light mb-5 mx-auto animate-slide-up" style="max-width: 900px;">
+                        Integrated Clinical, Academic & Research Excellence
+                    </p>
+                    <div class="d-flex justify-content-center gap-3 animate-slide-up">
+                        <a routerLink="/facilities" class="btn btn-primary btn-lg rounded-pill px-5 py-3 shadow-lg">Our
+                            Facilities</a>
+                        <a routerLink="/contact" class="btn btn-outline-light btn-lg rounded-pill px-5 py-3">Contact
+                            Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item h-100">
+            <div class="position-absolute top-0 start-0 w-100 h-100">
+                <img src="assets/im_capitalMed/hero_Section_2.jpg" class="w-100 h-100 object-fit-cover"
+                    alt="State of the Art">
+                <div class="position-absolute top-0 start-0 w-100 h-100 bg-gradient-dark opacity-50"></div>
+            </div>
+            <div class="carousel-caption d-flex align-items-center justify-content-center h-100 py-0">
+                <div class="text-center">
+                    <h1 class="display-3 fw-bold mb-4 animate-reveal">Innovation in Every Corner</h1>
+                    <p class="fs-3 fw-light mb-5 mx-auto" style="max-width: 800px;">Egypt's First Smart Academic Medical
+                        City at Badr City.</p>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-item h-100">
+            <div class="position-absolute top-0 start-0 w-100 h-100">
+                <img src="assets/im_capitalMed/University_Hospital_center_Phase_2.png"
+                    class="w-100 h-100 object-fit-cover" alt="Future expansion">
+                <div class="position-absolute top-0 start-0 w-100 h-100 bg-gradient-dark opacity-50"></div>
+            </div>
+            <div class="carousel-caption d-flex align-items-center justify-content-center h-100 py-0">
+                <div class="text-center">
+                    <h1 class="display-3 fw-bold mb-4 animate-reveal">A Vision for Tomorrow</h1>
+                    <p class="fs-3 fw-light mb-5 mx-auto" style="max-width: 800px;">577,000 m² Dedicated to Healing and
+                        Education.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Bar -->
+<section class="stats-bar-section py-5 bg-white shadow-lg animate-fade-in"
+    style="margin-top: -60px; position: relative; z-index: 10; border-radius: 20px; width: 90%; margin-left: auto; margin-right: auto;">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div *ngFor="let stat of stats" class="col-md-2 col-6">
+                <i class="fa-solid {{ stat.icon }} fs-2 stats-icon mb-2"></i>
+                <h4 class="fw-bold mb-0 stats-number">
+                    <span #counter>0</span>{{ stat.suffix }}
+                </h4>
+                <p class="text-muted text-uppercase fw-bold mb-0" style="font-size: 0.7rem;">{{ stat.label }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Overview -->
+<div class="container section-spacer animate-fade-in">
+    <div class="row align-items-center mb-5">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+            <img src="assets/im_capitalMed/The Largest Healthcare City in the Middle East.jpg"
+                class="img-fluid rounded-4 shadow-lg hover-card" alt="Largest Healthcare City">
+        </div>
+        <div class="col-lg-6 ps-lg-5">
+            <h2 class="display-5 fw-bold mb-4">What is CAPITALMED?</h2>
+            <p class="lead text-muted mb-4">A smart, fully-fledged healthcare city in Egypt, designed to provide
+                world-class medical services, integrated academic and research facilities.</p>
+            <div class="row g-3 mb-4">
+                <div class="col-sm-6">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-circle-check text-secondary"></i>
+                        <span>Smart City Infrastructure</span>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-circle-check text-secondary"></i>
+                        <span>Academic Integration</span>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-circle-check text-secondary"></i>
+                        <span>Medical Tourism Hub</span>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-circle-check text-secondary"></i>
+                        <span>State-of-the-art Facilities</span>
+                    </div>
+                </div>
+            </div>
+            <a routerLink="/about" class="btn btn-outline-primary rounded-pill px-4">Learn More →</a>
+        </div>
+    </div>
+</div>
+
+<!-- Key Features -->
+<div class="bg-light section-spacer animate-fade-in">
+    <div class="container">
+        <div class="page-header">
+            <h2 class="display-4 fw-bold">Key Project Features</h2>
+            <p class="lead text-muted ">Why CapitalMed is a global healthcare benchmark.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm h-100 hover-card p-4 text-center">
+                    <i class="fa-solid fa-microchip fs-1 text-secondary mb-3"></i>
+                    <h5 class="fw-bold">State-of-the-art Facilities</h5>
+                    <p class="text-muted small">Specialized institutes across multiple medical fields.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm h-100 hover-card p-4 text-center">
+                    <i class="fa-solid fa-handshake-angle fs-1 text-secondary mb-3"></i>
+                    <h5 class="fw-bold">International Partnerships</h5>
+                    <p class="text-muted small">Global collaborations for medical innovation.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm h-100 hover-card p-4 text-center">
+                    <i class="fa-solid fa-map-location-dot fs-1 text-secondary mb-3"></i>
+                    <h5 class="fw-bold">Strategic Location</h5>
+                    <p class="text-muted small">Connecting Europe, Africa, and Asia via Badr City.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm h-100 hover-card p-4 text-center">
+                    <i class="fa-solid fa-dna fs-1 text-secondary mb-3"></i>
+                    <h5 class="fw-bold">Comprehensive Specialties</h5>
+                    <p class="text-muted small">Covering over 100 medical fields under one city.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

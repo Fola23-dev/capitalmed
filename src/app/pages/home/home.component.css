@@ -1,0 +1,10 @@
+.stats-number {
+    color: var(--primary-color) !important;
+}
+
+.stats-icon {
+    color: var(--text-gray) !important;
+}
+.lead {
+    color: var(--text-gray) !important;
+}

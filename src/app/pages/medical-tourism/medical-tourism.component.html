@@ -1,0 +1,263 @@
+<div class="page-header position-relative d-flex align-items-center justify-content-center text-white text-center overflow-hidden"
+    style="height: 450px;">
+    <div class="position-absolute top-0 start-0 w-100 h-100">
+        <img src="assets/im_capitalMed/Medical_tourism.webp" class="w-100 h-100 object-fit-cover animate-zoom-in"
+            alt="Medical Tourism">
+        <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0, 0, 0, 0.6);"></div>
+    </div>
+    <div class="container position-relative z-1 animate-slide-up">
+        <h1 class="display-3 fw-bold  mb-3">Medical Tourism</h1>
+        <p class="lead mx-auto text-white fw-medium" style="max-width: 800px;">World-class healthcare meets
+            world-renowned
+            hospitality. Your journey to wellness starts at CapitalMed Egypt.</p>
+    </div>
+</div>
+
+<section class="section-spacer animate-fade-in">
+    <div class="container">
+        <!-- Why Choose CAPITALMED - Enhanced Layout (No Image) -->
+        <div class="row justify-content-center mb-5 pb-5">
+            <div class="col-lg-10 text-center">
+                <!-- <span class="text-secondary fw-bold text-uppercase small letter-spacing-1 mb-2 d-block">Premium
+                    Support</span> -->
+                <h2 class="display-5 fw-bold  mb-4">Why Choose CAPITALMED</h2>
+                <div class="row g-4 text-start">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="tourism-card-luxury">
+                            <div class="icon-box-accent mx-auto">
+                                <i class="fa-solid fa-certificate"></i>
+                            </div>
+                            <h6 class="fw-bold  text-center">Global Standards</h6>
+                            <p class="extra-small text-muted mb-0 text-center">Adhering to the most rigorous
+                                international clinical
+                                safety protocols.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="tourism-card-luxury">
+                            <div class="icon-box-accent mx-auto">
+                                <i class="fa-solid fa-hand-holding-dollar"></i>
+                            </div>
+                            <h6 class="fw-bold  text-center">Competitive Pricing</h6>
+                            <p class="extra-small text-muted mb-0 text-center">Experience world-class care at a more
+                                accessible
+                                investment level.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="tourism-card-luxury">
+                            <div class="icon-box-accent mx-auto">
+                                <i class="fa-solid fa-user-doctor"></i>
+                            </div>
+                            <h6 class="fw-bold  text-center">Top 1% Specialists</h6>
+                            <p class="extra-small text-muted mb-0 text-center">Hand-picked medical experts with
+                                international
+                                fellowship training.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="tourism-card-luxury">
+                            <div class="icon-box-accent mx-auto">
+                                <i class="fa-solid fa-language"></i>
+                            </div>
+                            <h6 class="fw-bold  text-center">Bilingual Care</h6>
+                            <p class="extra-small text-muted mb-0 text-center">Seamless communication with dedicated
+                                multilingual
+                                case managers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Geographic Advantage - Enhanced Global Hub -->
+        <div class="positioning-premium text-white p-5 rounded-4 shadow-lg mb-5 animate-fade-in text-center">
+            <div class="position-relative z-1">
+                <!-- <span class="text-white opacity-75 fw-bold text-uppercase small mb-2 d-block">The Gateway to
+                    Healthcare</span> -->
+                <h2 class="display-5 fw-bold mb-4 text-white">Geographic Advantage</h2>
+                <p class="lead opacity-75 mx-auto mb-5" style="max-width: 800px;">Located in Badr City, we serve as a
+                    strategic bridge connecting patients from Europe, Africa, and Asia to innovation.</p>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="hub-card-glass h-100">
+                            <i class="fa-solid fa-plane-arrival fs-1 mb-3 feature-glow pulse-primary"></i>
+                            <h5 class="fw-bold text-white mb-2">Cairo International</h5>
+                            <p class="small opacity-75 mb-0">Just 20 minutes from the primary global aviation hub in
+                                Egypt.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="hub-card-glass h-100">
+                            <i class="fa-solid fa-map-location-dot fs-1 mb-3 feature-glow pulse-primary"></i>
+                            <h5 class="fw-bold text-white mb-2">3-Continent Link</h5>
+                            <p class="small opacity-75 mb-0">Effortlessly connecting patients across Middle East and
+                                North Africa regions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services for International Patients: Interactive Infographic -->
+        <div class="text-center mb-5 pb-3">
+            <h2 class="display-6 fw-bold">Services for International Patients</h2>
+            <p class="text-muted mx-auto mt-2" style="max-width: 600px;">Click each step below to explore our
+                comprehensive support network for global patients.</p>
+        </div>
+
+        <div class="infographic-wrapper animate-fade-in">
+            <!-- Infographic Timeline -->
+            <div class="journey-timeline">
+                <div class="step-node" [class.active]="activeStep === 1" (click)="setActiveStep(1)">
+                    <div class="node-circle">01</div>
+                    <div class="node-label">Inquiry</div>
+                </div>
+                <div class="step-node" [class.active]="activeStep === 2" (click)="setActiveStep(2)">
+                    <div class="node-circle">02</div>
+                    <div class="node-label">Hospitality</div>
+                </div>
+                <div class="step-node" [class.active]="activeStep === 3" (click)="setActiveStep(3)">
+                    <div class="node-circle">03</div>
+                    <div class="node-label">Recovery</div>
+                </div>
+            </div>
+
+            <!-- Details Panel - Dynamic -->
+            <div class="details-panel">
+                <div class="panel-accent-icon">
+                    <i class="fa-solid fa-route"></i>
+                </div>
+
+                <!-- Step 1 Content -->
+                <div *ngIf="activeStep === 1" class="step-content-animation">
+                    <div class="row align-items-center">
+                        <!-- <div class="col-md-2 text-center  mb-3 mb-md-0">
+                            <i class="fa-solid fa-passport display-4"></i>
+                        </div> -->
+                        <div class="col-md-10">
+                            <h4 class="fw-bold ">Pre-Arrival & Logistics</h4>
+                            <p class="lead small mb-3">Our international desk handles your entire clinical gateway.</p>
+                            <ul class="list-unstyled row g-3">
+                                <li class="col-md-6 d-flex align-items-center gap-2">
+                                    <i class="fa-solid fa-check-circle text-secondary"></i>
+                                    <span>Medical Visa Support & Invitations</span>
+                                </li>
+                                <li class="col-md-6 d-flex align-items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-secondary"></i>
+                                    <span>Travel & Flight Coordination</span>
+                                </li>
+                                <li class="col-md-6 d-flex align-items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-secondary"></i>
+                                    <span>Official Documentation & Translations</span>
+                                </li>
+                                <li class="col-md-6 d-flex align-items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-secondary"></i>
+                                    <span>Initial Medical Board Consultation</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 Content -->
+                <div *ngIf="activeStep === 2" class="step-content-animation">
+                    <div class="row align-items-center">
+                        <!-- <div class="col-md-2 text-center  mb-3 mb-md-0">
+                            <i class="fa-solid fa-hotel display-4"></i>
+                        </div> -->
+                        <div class="col-md-10">
+                            <h4 class="fw-bold ">Integrated Hospitality</h4>
+                            <p class="lead small mb-3">Comfort and luxury during your clinical stay.</p>
+                            <ul class="list-unstyled row g-3">
+                                <li class="col-md-6 d-flex align-items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-secondary"></i>
+                                    <span>CapitalMed Hotel Integrated Recovery</span>
+                                </li>
+                                <li class="col-md-6 d-flex align-items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-secondary"></i>
+                                    <span>Private Chauffeur & Airport Pickup</span>
+                                </li>
+                                <li class="col-md-6 d-flex align-items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-secondary"></i>
+                                    <span>Luxury Suites for Patient Families</span>
+                                </li>
+                                <li class="col-md-6 d-flex align-items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-secondary"></i>
+                                    <span>Multilingual Patient Liaisons</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 Content -->
+                <div *ngIf="activeStep === 3" class="step-content-animation">
+                    <div class="row align-items-center">
+                        <!-- <div class="col-md-2 text-center  mb-3 mb-md-0">
+                            <i class="fa-solid fa-user-doctor display-4"></i>
+                        </div> -->
+                        <div class="col-md-10">
+                            <h4 class="fw-bold ">Post-Care & Management</h4>
+                            <p class="lead small mb-3">Continuous monitoring and follow-up once you return home.</p>
+                            <ul class="list-unstyled row g-3">
+                                <li class="col-md-6 d-flex align-items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-secondary"></i>
+                                    <span>Personal Medical Case Manager</span>
+                                </li>
+                                <li class="col-md-6 d-flex align-items-center gap-2">
+                                    <i class="fa-solid fa-circle-check text-secondary"></i>
+                                    <span>Telemedicine Follow-up Sessions</span>
+                                </li>
+                                <li class="col-md-6 d-flex align-items-center gap-2">
+                                    <i class="fa-solid fa-check-circle text-secondary"></i>
+                                    <span>Electronic Medical Record Portability</span>
+                                </li>
+                                <li class="col-md-6 d-flex align-items-center gap-2">
+                                    <i class="fa-solid fa-check-circle text-secondary"></i>
+                                    <span>International Prescription Coordination</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inquiry Form Snippet -->
+        <div class="row justify-content-center animate-fade-in">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-lg rounded-4 p-5">
+                    <h3 class="fw-bold text-center mb-4">Inquiry Form</h3>
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Full Name</label>
+                                <input type="text" class="form-control rounded-pill px-3" placeholder="Enter your name">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small text-muted">Email Address</label>
+                                <input type="email" class="form-control rounded-pill px-3"
+                                    placeholder="Enter your email">
+                            </div>
+                            <div class="col-md-12">
+                                <label class="form-label small text-muted">Country of Origin</label>
+                                <input type="text" class="form-control rounded-pill px-3"
+                                    placeholder="Enter your country">
+                            </div>
+                            <div class="col-md-12">
+                                <label class="form-label small text-muted">Medical Requirement</label>
+                                <textarea class="form-control rounded-4 px-3" rows="4"
+                                    placeholder="Briefly describe your medical needs"></textarea>
+                            </div>
+                            <div class="col-md-12 text-center mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5">Send
+                                    Inquiry</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

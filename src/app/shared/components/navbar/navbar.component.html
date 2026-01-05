@@ -1,0 +1,46 @@
+<nav class="nav">
+    <div class="container d-flex align-items-center">
+        <a routerLink="/" class="logo">
+            <img src="assets/im_capitalMed/logo_background_white.png" alt="CapitalMed" class="logo-img">
+        </a>
+
+        <!-- Main Horizontal Menu -->
+        <ul class="nav-menu">
+            <li><a routerLink="/" class="nav-link nav-link-anim" data-i18n="nav.home">Home</a></li>
+            <li><a routerLink="/about" class="nav-link nav-link-anim" data-i18n="nav.about">About Us</a></li>
+            <li><a routerLink="/services" class="nav-link nav-link-anim" data-i18n="nav.services">Services</a></li>
+            <li><a routerLink="/contact" class="nav-link nav-link-anim" data-i18n="nav.contact">Contact Us</a></li>
+        </ul>
+
+        <!-- Sidebar Toggle Button -->
+        <button class="nav-toggle" aria-label="Toggle navigation" (click)="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" [class.active]="isMenuOpen" (click)="closeMenu()"></div>
+
+<!-- Sidebar Menu -->
+<div class="sidebar-menu" [class.open]="isMenuOpen">
+    <div class="sidebar-header">
+        <h3 class="sidebar-brand text-gradient">CapitalMed</h3>
+        <button class="close-btn" (click)="closeMenu()">&times;</button>
+    </div>
+    <ul class="sidebar-list">
+        <li><a routerLink="/facilities" class="sidebar-link" (click)="closeMenu()"
+                data-i18n="nav.facilities">Facilities</a></li>
+        <li><a routerLink="/university-hospital" class="sidebar-link" (click)="closeMenu()"
+                data-i18n="nav.hospital">Hospital</a></li>
+        <li><a routerLink="/research-education" class="sidebar-link" (click)="closeMenu()"
+                data-i18n="nav.research">Research</a></li>
+        <li><a routerLink="/partnerships" class="sidebar-link" (click)="closeMenu()"
+                data-i18n="nav.partnerships">Partnerships</a></li>
+        <li><a routerLink="/medical-tourism" class="sidebar-link" (click)="closeMenu()"
+                data-i18n="nav.medicalTourism">Tourism</a></li>
+        <li><a routerLink="/news" class="sidebar-link" (click)="closeMenu()" data-i18n="nav.news">News</a></li>
+    </ul>
+</div>

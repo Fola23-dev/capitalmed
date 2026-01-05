@@ -1,0 +1,157 @@
+/* Services Design v3: Medical Pillars */
+:root {
+    --cardio-color: #e74c3c;
+    --neuro-color: #9b59b6;
+    --onco-color: #f1c40f;
+    --precision-color: #2ecc71;
+}
+
+.services-v3 {
+    background: #ffffff;
+}
+
+/* Alternating Pillars */
+.pillar-section {
+    padding: 100px 0;
+    overflow: hidden;
+}
+
+.pillar-section:nth-child(even) {
+    background-color: #f9fbff;
+}
+
+.pillar-img-box {
+    position: relative;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.pillar-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.pillar-section:hover .pillar-img-box img {
+    transform: scale(1.05);
+}
+
+.pillar-content {
+    padding: 40px;
+}
+
+.pillar-label {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    background: rgba(12, 43, 78, 0.05);
+    color: var(--primary-color);
+}
+
+.pillar-title {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.pillar-sep {
+    width: 50px;
+    height: 4px;
+    background: var(--secondary-color);
+    margin-bottom: 30px;
+}
+
+/* Specialized Hub Tiles */
+.hub-section {
+    padding: 100px 0;
+    background: var(--primary-color);
+    color: white;
+}
+
+.hub-title {
+    color: white;
+    margin-bottom: 60px;
+}
+
+.hub-tile {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 30px;
+    height: 100%;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.hub-tile:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-5px);
+    border-color: var(--secondary-color);
+}
+
+.hub-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    background: var(--secondary-color);
+    color: white;
+}
+
+.hub-tile h6 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.hub-tile p {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin: 0;
+}
+
+/* Category Specific Colors for Hub icons if desired */
+.icon-pink {
+    background: #ff6b6b;
+}
+
+.icon-green {
+    background: #51cf66;
+}
+
+.icon-blue {
+    background: #339af0;
+}
+
+.icon-orange {
+    background: #fcc419;
+}
+
+@media (max-width: 991px) {
+    .pillar-content {
+        padding: 40px 0;
+        text-align: center;
+    }
+
+    .pillar-sep {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .pillar-section:nth-child(even) .row {
+        flex-direction: column-reverse;
+    }
+}

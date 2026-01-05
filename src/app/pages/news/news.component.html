@@ -1,0 +1,42 @@
+<div class="page-header position-relative d-flex align-items-center justify-content-center text-white text-center overflow-hidden"
+    style="height: 450px;">
+    <div class="position-absolute top-0 start-0 w-100 h-100">
+        <img src="assets/im_capitalMed/CAPMED.jpg" class="w-100 h-100 object-fit-cover animate-zoom-in"
+            alt="Medical News">
+        <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0, 0, 0, 0.6);"></div>
+    </div>
+    <div class="container position-relative z-1 animate-slide-up">
+        <h1 class="display-3 fw-bold mb-3">News & Updates</h1>
+        <p class="lead text-white fw-medium mx-auto" style="max-width: 800px;">Stay up to date with the latest medical
+            advancements, community impact, and city developments.</p>
+    </div>
+</div>
+<div class="container py-5">
+    <div *ngIf="loading" class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <div *ngIf="!loading && newsItems.length === 0" class="text-center py-5">
+        <p>No news updates at the moment.</p>
+    </div>
+
+    <div class="row g-4" *ngIf="!loading && newsItems.length > 0">
+        <div class="col-md-4" *ngFor="let item of newsItems">
+            <div class="card h-100 border-0 shadow-sm hover-card transition-all rounded-3 overflow-hidden">
+                <img [src]="item.imageUrl || 'https://placehold.co/600x400?text=News+Update'" class="card-img-top"
+                    alt="..." style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <span class="badge bg-secondary text-white mb-2 rounded-pill px-3">{{ item.category | titlecase
+                        }}</span>
+                    <h5 class="card-title fw-bold text-primary mt-2">{{ item.title }}</h5>
+                    <p class="card-text text-muted small">{{ item.content | slice:0:100 }}...</p>
+                </div>
+                <div class="card-footer bg-transparent border-0 text-muted small">
+                    <i class="bi bi-calendar3 me-2"></i> {{ item.publishDate | date:'mediumDate' }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

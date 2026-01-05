@@ -1,0 +1,127 @@
+/* Facilities Page - Premium Campus Styles */
+
+/* Master Plan Card & Features */
+.master-plan-card {
+    background: var(--primary-color);
+    padding: 50px;
+    border-radius: 40px;
+    color: white;
+    box-shadow: 0 30px 60px rgba(12, 43, 78, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.master-plan-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(64, 163, 161, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.smart-city-feature {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.smart-city-feature:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateX(10px);
+}
+
+/* Luxury Facility Grid */
+.facility-card-luxury {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(12, 43, 78, 0.05);
+    padding: 40px;
+    border-radius: 30px;
+    height: 100%;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+}
+
+.facility-card-luxury:hover {
+    transform: translateY(-12px);
+    background: #ffffff;
+    box-shadow: 0 30px 60px rgba(12, 43, 78, 0.12);
+    border-color: rgba(64, 163, 161, 0.3);
+}
+
+.facility-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background: rgba(64, 163, 161, 0.05);
+    color: var(--secondary-color);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    transition: all 0.3s ease;
+}
+
+.facility-card-luxury:hover .facility-icon-wrapper {
+    background: var(--secondary-color);
+    color: white;
+    transform: scale(1.1);
+}
+
+/* Amenity Hospitality Cards */
+.amenity-glass-card {
+    position: relative;
+    height: 350px;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.amenity-glass-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.amenity-glass-card:hover img {
+    transform: scale(1.1);
+}
+
+.amenity-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 30%, rgba(12, 43, 78, 0.9) 100%);
+}
+
+.amenity-content {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    right: 40px;
+}
+
+/* Global Elements */
+.section-label {
+    display: inline-block;
+    padding: 6px 15px;
+    background: rgba(12, 43, 78, 0.05);
+    color: var(--primary-color);
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}

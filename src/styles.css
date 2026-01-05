@@ -1,1 +1,267 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+    --primary-color: #0c2b4e;
+    /* Logo Navy */
+    --secondary-color: #3fbfd7;
+    /* Logo Teal */
+    --accent-color: #f7941d;
+    /* Logo Gold */
+    --text-dark: #333333;
+    --text-light: #ffffff;
+    --text-gray: #7c7c7c;
+    /* Logo Secondary Text */
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Open Sans', sans-serif;
+
+    /* Advanced UI Tokens */
+    --gradient-primary: linear-gradient(135deg, var(--primary-color) 0%, #164070 100%);
+    --gradient-teal: linear-gradient(135deg, var(--secondary-color) 0%, #2a8fa3 100%);
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 15px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--primary-color);
+    letter-spacing: -0.02em;
+}
+
+/* Typography Utilities */
+.text-gradient {
+    background: var(--gradient-teal);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Section Spacing */
+.section-spacer {
+    padding: 100px 0;
+}
+
+@media (max-width: 768px) {
+    .section-spacer {
+        padding: 60px 0;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+.animate-slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+}
+
+.animate-zoom-in {
+    animation: zoomIn 0.8s ease-out forwards;
+}
+
+@keyframes reveal {
+    0% {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    100% {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes staggerReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-reveal {
+    animation: reveal 1s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+.nav-link-anim {
+    display: inline-block;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.nav-link-anim:hover {
+    transform: translateY(-3px);
+    color: var(--secondary-color) !important;
+}
+
+/* Modern Components */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+}
+
+.hover-card {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.hover-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg) !important;
+}
+
+.hover-card i {
+    transition: transform 0.3s ease;
+}
+
+.hover-card:hover i {
+    transform: scale(1.2) rotate(5deg);
+    color: var(--primary-color) !important;
+}
+
+/* Buttons */
+.btn-primary {
+    background: var(--gradient-teal);
+    border: none;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(63, 191, 215, 0.4);
+    opacity: 0.9;
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 10px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Custom Overlays */
+.bg-gradient-dark {
+    background: linear-gradient(to bottom, rgba(12, 43, 78, 0.8) 0%, rgba(12, 43, 78, 0.4) 100%);
+}
+
+.carousel-item img {
+    transition: transform 10s linear;
+}
+
+.carousel-item.active img {
+    transform: scale(1.1);
+}
+
+.carousel-caption,
+.page-header {
+    color: var(--primary-color) !important;
+}
+
+.carousel-caption {
+    bottom: unset;
+    top: 50%;
+    transform: translateY(-50%);
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.carousel-caption h1,
+.page-header h1 {
+    color: var(--primary-color) !important;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.9), 0 0 5px rgba(255, 255, 255, 0.7);
+}
+
+.carousel-caption p,
+.page-header p {
+    color: var(--text-light) !important;
+    /* White subtitle as requested */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    /* Standard shadow for white text */
+}
+
+/* Page Headers */
+.page-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.page-header h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+    .page-header h1 {
+        font-size: 2.5rem;
+    }
+}

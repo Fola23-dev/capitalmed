@@ -1,0 +1,108 @@
+/* Research & Development Section Styles */
+.research-card-luxury {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 20px;
+    height: 100%;
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+
+.research-card-luxury:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(12, 43, 78, 0.08);
+    border-color: rgba(64, 163, 161, 0.2);
+}
+
+.feature-icon-box {
+    width: 60px;
+    height: 60px;
+    background: rgba(12, 43, 78, 0.03);
+    color: var(--secondary-color);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    transition: all 0.3s ease;
+}
+
+.research-card-luxury:hover .feature-icon-box {
+    background: var(--secondary-color);
+    color: white;
+}
+
+/* Training Section Styling */
+.training-highlight-box {
+    border-left: 4px solid var(--secondary-color);
+    padding-left: 25px;
+    margin-bottom: 30px;
+}
+
+.program-tag {
+    display: inline-block;
+    padding: 6px 15px;
+    background: rgba(64, 163, 161, 0.08);
+    color: var(--secondary-color);
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.list-item-glow {
+    transition: all 0.3s ease;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.list-item-glow:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: translateX(10px);
+}
+
+/* Doctors' Plaza Enhanced Icon */
+.plaza-icon-badge {
+    width: 80px;
+    height: 80px;
+    background: white;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    color: var(--secondary-color);
+    box-shadow: 0 15px 30px rgba(12, 43, 78, 0.08);
+    border: 1px solid rgba(12, 43, 78, 0.05);
+    margin: 0 auto;
+    position: relative;
+    animation: plaza-float 4s ease-in-out infinite;
+}
+
+.plaza-icon-badge::after {
+    content: '';
+    position: absolute;
+    width: 80%;
+    height: 20%;
+    background: rgba(12, 43, 78, 0.05);
+    bottom: -30px;
+    left: 10%;
+    filter: blur(10px);
+    border-radius: 50%;
+}
+
+@keyframes plaza-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}

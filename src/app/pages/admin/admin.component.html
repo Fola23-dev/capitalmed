@@ -1,0 +1,190 @@
+<div class="container-fluid section-spacer bg-light min-vh-100">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-lg-2 d-none d-lg-block">
+            <div class="list-group shadow-sm rounded-3 overflow-hidden border-0">
+                <a (click)="setTab('contacts')" class="list-group-item list-group-item-action border-0 py-3"
+                    [class.active]="activeTab === 'contacts'" role="button">
+                    <i class="bi bi-envelope me-2"></i> Inquiries
+                </a>
+                <a (click)="setTab('news')" class="list-group-item list-group-item-action border-0 py-3"
+                    [class.active]="activeTab === 'news'" role="button">
+                    <i class="bi bi-newspaper me-2"></i> News & Updates
+                </a>
+                <a href="#" class="list-group-item list-group-item-action border-0 py-3"><i class="bi bi-gear me-2"></i>
+                    Settings</a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-10">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold text-primary mb-0">{{ activeTab === 'contacts' ? 'Contact Submissions' : 'News
+                    Management' }}</h2>
+                <div class="d-flex gap-2">
+                    <button *ngIf="activeTab === 'news'" (click)="toggleNewsForm()" class="btn btn-primary">
+                        <i class="bi" [class.bi-plus-lg]="!showNewsForm" [class.bi-x-lg]="showNewsForm"></i>
+                        {{ showNewsForm ? 'Cancel' : 'Add News' }}
+                    </button>
+                    <button (click)="activeTab === 'contacts' ? fetchContacts() : fetchNews()"
+                        class="btn btn-outline-primary shadow-sm">
+                        <i class="bi bi-arrow-clockwise me-1"></i> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- Alerts -->
+            <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ errorMessage }}
+                <button type="button" class="btn-close" (click)="errorMessage = ''" aria-label="Close"></button>
+            </div>
+            <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i> {{ successMessage }}
+                <button type="button" class="btn-close" (click)="successMessage = ''" aria-label="Close"></button>
+            </div>
+
+            <!-- News Form -->
+            <div *ngIf="activeTab === 'news' && showNewsForm"
+                class="card border-0 shadow-sm rounded-3 mb-4 animate__animated animate__fadeIn">
+                <div class="card-header bg-white p-4 border-bottom">
+                    <h5 class="mb-0 fw-bold">{{ editingNewsId ? 'Edit News' : 'Add New Article' }}</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form [formGroup]="newsForm" (ngSubmit)="onSubmitNews()">
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label class="form-label small fw-bold text-muted">Title</label>
+                                <input type="text" class="form-control" formControlName="title"
+                                    placeholder="News headline...">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold text-muted">Category</label>
+                                <select class="form-select" formControlName="category">
+                                    <option value="general">General</option>
+                                    <option value="construction">Construction</option>
+                                    <option value="partnership">Partnership</option>
+                                    <option value="event">Event</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-bold text-muted">Image URL</label>
+                                <input type="text" class="form-control" formControlName="imageUrl"
+                                    placeholder="https://...">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-bold text-muted">Content</label>
+                                <textarea class="form-control" formControlName="content" rows="4"
+                                    placeholder="Article body..."></textarea>
+                            </div>
+                            <div class="col-12 text-end">
+                                <button type="submit" class="btn btn-primary px-4"
+                                    [disabled]="newsForm.invalid || submitting">
+                                    <span *ngIf="submitting" class="spinner-border spinner-border-sm me-2" role="status"
+                                        aria-hidden="true"></span>
+                                    {{ submitting ? 'Saving...' : (editingNewsId ? 'Update' : 'Publish') }}
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Contacts Tab Content -->
+            <div *ngIf="activeTab === 'contacts'"
+                class="card border-0 shadow-sm rounded-3 overflow-hidden animate__animated animate__fadeIn">
+                <div class="card-body p-0">
+                    <div *ngIf="loading" class="text-center p-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                    <div class="table-responsive" *ngIf="!loading">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light text-muted small text-uppercase">
+                                <tr>
+                                    <th class="ps-4">Date</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Type</th>
+                                    <th>Subject</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="border-top-0">
+                                <tr *ngFor="let contact of contacts">
+                                    <td class="ps-4 text-nowrap"><i class="bi bi-clock me-2 text-muted"></i>{{
+                                        contact.createdAt | date:'shortDate' }}</td>
+                                    <td class="fw-bold text-primary">{{ contact.name }}</td>
+                                    <td><a href="mailto:{{contact.email}}" class="text-decoration-none text-muted">{{
+                                            contact.email }}</a></td>
+                                    <td><span
+                                            class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 rounded-pill px-3">{{
+                                            contact.type | titlecase }}</span></td>
+                                    <td class="text-truncate" style="max-width: 200px;">{{ contact.subject }}</td>
+                                    <td><button class="btn btn-sm btn-outline-secondary rounded-circle"><i
+                                                class="bi bi-three-dots-vertical"></i></button></td>
+                                </tr>
+                                <tr *ngIf="contacts.length === 0">
+                                    <td colspan="6" class="text-center p-5 text-muted">
+                                        No inquiries found.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- News Tab Content -->
+            <div *ngIf="activeTab === 'news'"
+                class="card border-0 shadow-sm rounded-3 overflow-hidden animate__animated animate__fadeIn">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light text-muted small text-uppercase">
+                                <tr>
+                                    <th class="ps-4">Date</th>
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="border-top-0">
+                                <tr *ngFor="let item of news">
+                                    <td class="ps-4 text-nowrap">{{ item.publishDate | date:'mediumDate' }}</td>
+                                    <td class="fw-bold text-primary">{{ item.title }}</td>
+                                    <td><span
+                                            class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-25 rounded-pill px-3">{{
+                                            item.category | titlecase }}</span></td>
+                                    <td>
+                                        <button (click)="editNews(item)"
+                                            class="btn btn-sm btn-outline-primary me-2 rounded-circle">
+                                            <i class="bi bi-pencil"></i>
+                                        </button>
+                                        <button (click)="deleteNews(item._id)"
+                                            class="btn btn-sm btn-outline-danger rounded-circle">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr *ngIf="news.length === 0">
+                                    <td colspan="4" class="text-center p-5 text-muted">
+                                        <div *ngIf="errorMessage">
+                                            <i class="bi bi-exclamation-circle h1 d-block mb-3 text-danger"></i>
+                                            Failed to load data.
+                                        </div>
+                                        <div *ngIf="!errorMessage">
+                                            <i class="bi bi-newspaper h1 d-block mb-3 opacity-50"></i>
+                                            No news articles found.
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
